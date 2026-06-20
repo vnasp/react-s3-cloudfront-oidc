@@ -19,7 +19,8 @@ export const guideSteps: GuideStep[] = [
       {
         summary: "Configura el bucket (el resto, por defecto):",
         items: [
-          "Prefijo del nombre del bucket: en mi caso react-s3-cloudfront-oidc. Debe ser idéntico al ARN de la política del paso 4, o el rol de deploy no podrá escribir en el bucket.",
+          "Prefijo del nombre del bucket: react-s3-cloudfront-oidc.",
+          "Ojo con el espacio de nombres regional de cuenta: S3 añade un sufijo y el nombre REAL queda como react-s3-cloudfront-oidc-<account-id>-<región>-<aleatorio> (p. ej. ...-us-east-1-an). Copia ese nombre completo desde la consola: debe ser idéntico en el secret AWS_S3_BUCKET y en el ARN de la política del paso 4, o el rol de deploy no podrá escribir en el bucket.",
           'Mantén activo "Block all public access" — el sitio NO usa static website hosting.',
           "Control de versiones del bucket: Desactivar. Solo guarda artefactos de build reproducibles; el código vive versionado en GitHub.",
           "Cifrado: deja el de por defecto, SSE-S3 (claves administradas por Amazon S3).",
@@ -102,6 +103,7 @@ export const guideSteps: GuideStep[] = [
       "Asigna un nombre al rol, p. ej. github-react-deploy, y revisa la política de confianza. Verás que aún no tiene permisos asignados; haz clic en Crear rol.",
       "Abre el rol recién creado → botón Agregar permisos → Crear política insertada (inline).",
       "Selecciona la pestaña JSON, pega la política de abajo y haz clic en Siguiente.",
+      "En los ARN usa el nombre REAL del bucket (con el sufijo -<account-id>-<región>-..., no solo el prefijo), o S3 devolverá AccessDenied al hacer el sync.",
       "Dale un nombre a la política, p. ej. Deploy-SPA, y créala.",
       "Guarda el ARN (arn:aws:iam:...) del rol como secret AWS_ROLE_ARN en GitHub (Settings → Secrets and variables → Actions).",
     ],
@@ -111,12 +113,12 @@ export const guideSteps: GuideStep[] = [
     {
       "Effect": "Allow",
       "Action": ["s3:ListBucket"],
-      "Resource": "arn:aws:s3:::react-s3-cloudfront-oidc"
+      "Resource": "arn:aws:s3:::react-s3-cloudfront-oidc-<account-id>-us-east-1-xxx"
     },
     {
       "Effect": "Allow",
       "Action": ["s3:PutObject", "s3:DeleteObject", "s3:GetObject"],
-      "Resource": "arn:aws:s3:::react-s3-cloudfront-oidc/*"
+      "Resource": "arn:aws:s3:::react-s3-cloudfront-oidc-<account-id>-us-east-1-xxx/*"
     },
     {
       "Effect": "Allow",
@@ -173,7 +175,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - run: npm ci
