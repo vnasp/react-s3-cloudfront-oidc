@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+
+  /* Acentos AWS (comunes a ambos temas) */
+  --color-brand: #146eb4; /* azul - acento primario / CTAs */
+  --color-brand-soft: #ff9900; /* naranja - acentos / etiquetas / enlaces */
+
+  /* Tema claro (por defecto) */
+  --color-canvas: #f2f2f2; /* fondo de página */
+  --color-surface: #ffffff; /* superficies / tarjetas */
+  --color-line: #d5d9dd; /* bordes */
+  --color-fg: #16212e; /* texto principal / titulares */
+  --color-muted: #5f6b7a; /* texto secundario */
+  --color-code: #e7e9ec; /* fondo de code */
+}
+
+/* Tema oscuro: sobreescribe los tokens cuando <html class="dark"> */
+.dark {
+  --color-canvas: #16212e; /* navy profundo */
+  --color-surface: #232f3e; /* navy AWS (squid ink) */
+  --color-line: #34465a;
+  --color-fg: #f2f2f2;
+  --color-muted: #9aa7b4;
+  --color-code: #2c3a4d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  @apply bg-canvas text-fg font-sans antialiased;
+}
+
+button {
+  @apply cursor-pointer;
+}
+code {
+  @apply font-mono rounded bg-code px-1.5 py-0.5 text-[0.85em] text-fg;
+}
