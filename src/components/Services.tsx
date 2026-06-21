@@ -1,40 +1,40 @@
-import s3Logo from '../assets/logos/s3.svg'
-import cloudfrontLogo from '../assets/logos/cloudfront.svg'
-import iamLogo from '../assets/logos/iam.svg'
-import githubActionsLogo from '../assets/logos/github-actions.svg'
+import s3Logo from "../assets/logos/s3.svg";
+import cloudfrontLogo from "../assets/logos/cloudfront.svg";
+import iamLogo from "../assets/logos/iam.svg";
+import githubActionsLogo from "../assets/logos/github-actions.svg";
 
 type Service = {
-  logo: string
-  name: string
-  description: string
-}
+  logo: string;
+  name: string;
+  description: string;
+};
 
 const services: Service[] = [
   {
     logo: s3Logo,
-    name: 'Amazon S3',
+    name: "Amazon S3",
     description:
-      'Bucket privado, sin static website hosting. Guarda los archivos del build; el acceso lo concede solo CloudFront vía OAC.',
+      "Bucket privado, sin static website hosting. Guarda los archivos del build; el acceso lo concede solo CloudFront vía OAC.",
   },
   {
     logo: cloudfrontLogo,
-    name: 'Amazon CloudFront',
+    name: "Amazon CloudFront",
     description:
-      'CDN con HTTPS y caché en edge. Origin Access Control para leer S3 e invalidación /* tras cada deploy.',
+      "CDN con HTTPS y caché en edge. Origin Access Control para leer S3 e invalidación /* tras cada deploy.",
   },
   {
     logo: iamLogo,
-    name: 'AWS IAM + OIDC',
+    name: "AWS IAM + OIDC",
     description:
-      'GitHub Actions asume un rol IAM por confianza federada OIDC. Cero secretos de larga duración en el repo.',
+      "GitHub Actions asume un rol IAM por confianza federada OIDC. Cero secretos de larga duración en el repo.",
   },
   {
     logo: githubActionsLogo,
-    name: 'GitHub Actions',
+    name: "GitHub Actions",
     description:
-      'Pipeline de CI/CD: build del SPA, sync de archivos a S3 e invalidación de la caché de CloudFront.',
+      "Pipeline de CI/CD: build del SPA, sync de archivos a S3 e invalidación de la caché de CloudFront.",
   },
-]
+];
 
 function Services() {
   return (
@@ -43,7 +43,7 @@ function Services() {
       className="mx-auto max-w-5xl scroll-mt-20 px-6 py-16"
     >
       <h2 className="text-center text-3xl font-semibold tracking-tight text-fg">
-        Servicios utilizados
+        Componentes de la arquitectura
       </h2>
       <p className="mx-auto mt-3 max-w-2xl text-center text-muted">
         Los cuatro servicios que componen la arquitectura del despliegue.
@@ -72,7 +72,7 @@ function Services() {
         ))}
       </div>
     </section>
-  )
+  );
 }
 
-export default Services
+export default Services;

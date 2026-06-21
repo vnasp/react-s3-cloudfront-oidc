@@ -1,7 +1,7 @@
 import Hero from '../components/Hero'
 import Services from '../components/Services'
 import StepsSlider from '../components/StepsSlider'
-import LiveCTA from '../components/LiveCTA'
+import CustomDomain from '../components/CustomDomain'
 
 function Home() {
   return (
@@ -9,7 +9,7 @@ function Home() {
       <Hero />
       <Services />
       <StepsSlider />
-      <LiveCTA />
+      <CustomDomain />
     </>
   )
 }

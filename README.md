@@ -1,73 +1,41 @@
-# React + TypeScript + Vite
+# React + S3 + CloudFront + OIDC
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Proyecto de referencia que muestra cómo desplegar una SPA de React en AWS utilizando Amazon S3, Amazon CloudFront y autenticación federada mediante OIDC con GitHub Actions.
 
-Currently, two official plugins are available:
+El objetivo no es construir una aplicación compleja, sino entender el flujo completo de despliegue moderno para sitios estáticos:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Almacenamiento del build en Amazon S3.
+- Distribución global mediante Amazon CloudFront.
+- Acceso privado al bucket mediante Origin Access Control (OAC).
+- Integración de GitHub Actions con AWS mediante OIDC.
+- Despliegue automatizado sin access keys.
+- Invalidación automática de caché en CloudFront.
+- Soporte para rutas de SPA mediante custom error pages.
 
-## React Compiler
+La guía incluida en la aplicación documenta paso a paso el proceso realizado desde la consola de AWS y GitHub, incluyendo errores comunes encontrados durante la configuración y las decisiones tomadas para mantener una arquitectura simple y segura.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Arquitectura
 
-## Expanding the ESLint configuration
+React → GitHub Actions → OIDC → IAM Role → Amazon S3 → Amazon CloudFront
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Qué aprenderás
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Crear un bucket S3 privado para contenido estático.
+- Configurar CloudFront como CDN y punto de entrada público.
+- Entender el propósito de Origin Access Control (OAC).
+- Configurar un proveedor OIDC para GitHub Actions.
+- Crear roles IAM con permisos mínimos.
+- Automatizar despliegues mediante GitHub Actions.
+- Verificar el funcionamiento de rutas SPA y la invalidación de caché.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Tecnologías
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- React
+- React Router
+- AWS S3
+- AWS CloudFront
+- AWS IAM
+- GitHub Actions
+- OpenID Connect (OIDC)
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Este proyecto está pensado como material de aprendizaje para desarrolladores que quieran comprender cómo publicar aplicaciones frontend estáticas en AWS utilizando prácticas modernas de autenticación y despliegue continuo.
